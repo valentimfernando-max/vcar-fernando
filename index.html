@@ -343,35 +343,49 @@ function toggleCardFabMenu() {
 function downloadPublicQR() {
   const card = window.__currentPublicCard || {};
   const url = window.location.href;
-  const temp = document.createElement('div');
-  temp.style.display = 'none';
-  document.body.appendChild(temp);
+  const filename = (card.nome ? card.nome.replace(/\s+/g, '_') : 'cartao') + '_QR.png';
 
-  if (typeof QRCode === 'undefined') {
-    showPublicToast('Erro ao gerar QR Code');
-    temp.remove();
-    return;
-  }
-
-  new QRCode(temp, { text: url, width: 300, height: 300, colorDark: '#000000', colorLight: '#ffffff' });
-
-  setTimeout(() => {
-    const canvasEl = temp.querySelector('canvas');
-    const imgEl = temp.querySelector('img');
-    let dataUrl = null;
-    if (canvasEl) dataUrl = canvasEl.toDataURL('image/png');
-    else if (imgEl && imgEl.src) dataUrl = imgEl.src;
-
-    if (dataUrl) {
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = (card.nome ? card.nome.replace(/\s+/g, '_') : 'cartao') + '_QR.png';
-      a.click();
-    } else {
-      showPublicToast('Erro ao gerar QR Code');
+  try {
+    if (typeof QRCode !== 'undefined' && typeof QRCode.toDataURL === 'function') {
+      QRCode.toDataURL(url, { width: 300, margin: 1 }, function (err, dataUrl) {
+        if (err || !dataUrl) { showPublicToast('Erro ao gerar QR Code'); return; }
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        a.click();
+      });
+      return;
     }
-    temp.remove();
-  }, 250);
+
+    if (typeof QRCode !== 'undefined') {
+      const temp = document.createElement('div');
+      temp.style.display = 'none';
+      document.body.appendChild(temp);
+      new QRCode(temp, { text: url, width: 300, height: 300, colorDark: '#000000', colorLight: '#ffffff' });
+      setTimeout(() => {
+        const canvasEl = temp.querySelector('canvas');
+        const imgEl = temp.querySelector('img');
+        let dataUrl = null;
+        if (canvasEl) dataUrl = canvasEl.toDataURL('image/png');
+        else if (imgEl && imgEl.src) dataUrl = imgEl.src;
+        if (dataUrl) {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = filename;
+          a.click();
+        } else {
+          showPublicToast('Erro ao gerar QR Code');
+        }
+        temp.remove();
+      }, 250);
+      return;
+    }
+
+    showPublicToast('Erro ao gerar QR Code');
+  } catch (e) {
+    console.error(e);
+    showPublicToast('Erro ao gerar QR Code');
+  }
 }
 
 function showPublicToast(msg) {
