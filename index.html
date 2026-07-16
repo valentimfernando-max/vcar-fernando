@@ -1531,7 +1531,8 @@ document.addEventListener('DOMContentLoaded', async function() {
       <div class="max-w-lg space-y-4">
        <div class="bg-white rounded-xl p-5 border border-gray-200 space-y-4">
         <h4 class="text-sm font-semibold text-gray-600 uppercase tracking-wide">Dados de Contacto</h4>
-        <div id="f-phone" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="+351 9xx xxx xxx" oninput="updatePreview()">
+        <div>
+         <label class="block text-xs font-medium text-gray-500 mb-1" for="f-phone">Telemóvel</label> <input id="f-phone" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="+244 9xx xxx xxx" oninput="updatePreview()">
         </div>
         <div>
          <label class="block text-xs font-medium text-gray-500 mb-1" for="f-email">Email Pessoal</label> <input id="f-email" type="email" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="email@example.com" oninput="updatePreview()">
