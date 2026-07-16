@@ -271,9 +271,9 @@ function displayPublicCard(card) {
           <!-- Contactos (alinhados à esquerda) -->
           <div style="display:flex; flex-direction:column; gap:clamp(6px, 2vw, 10px); align-items:flex-start; margin-top:clamp(12px, 3vw, 16px);">
             ${card.telemovel ? `<a href="tel:${card.telemovel}" style="display:flex; align-items:center; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%; overflow:hidden;"><i data-lucide="phone" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0;"></i><span style="word-break:break-word; overflow-wrap:break-word;">${escHtml(card.telemovel)}</span></a>` : ''}
-            ${card.email ? `<a href="mailto:${card.email}" style="display:flex; align-items:flex-start; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%;"><i data-lucide="mail" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0; margin-top:2px;"></i><span style="word-break:break-word; overflow-wrap:break-word; min-width:0;"><strong style="color:#1f2937;">Email Pessoal:</strong> ${escHtml(card.email)}</span></a>` : ''}
+            ${card.email ? `<a href="mailto:${card.email}" style="display:flex; align-items:flex-start; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%;"><i data-lucide="mail" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0; margin-top:2px;"></i><span style="word-break:break-word; overflow-wrap:break-word; min-width:0;"><strong style="color:#1f2937;">Email Corporativo:</strong> ${escHtml(card.email)}</span></a>` : ''}
             ${card.telefone_empresa ? `<a href="tel:${card.telefone_empresa}" style="display:flex; align-items:center; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%; overflow:hidden;"><i data-lucide="building-2" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0;"></i><span style="word-break:break-word; overflow-wrap:break-word;"><strong style="color:#1f2937;">Empresa:</strong> ${escHtml(card.telefone_empresa)}</span></a>` : ''}
-            ${card.email_empresa ? `<a href="mailto:${card.email_empresa}" style="display:flex; align-items:flex-start; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%;"><i data-lucide="mail" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0; margin-top:2px;"></i><span style="word-break:break-word; overflow-wrap:break-word; min-width:0;"><strong style="color:#1f2937;">Email Empresa:</strong> ${escHtml(card.email_empresa)}</span></a>` : ''}
+            ${card.email_empresa ? `<a href="mailto:${card.email_empresa}" style="display:flex; align-items:flex-start; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%;"><i data-lucide="mail" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0; margin-top:2px;"></i><span style="word-break:break-word; overflow-wrap:break-word; min-width:0;"><strong style="color:#1f2937;">Email Institucional:</strong> ${escHtml(card.email_empresa)}</span></a>` : ''}
             ${card.fax ? `<a href="tel:${card.fax}" style="display:flex; align-items:center; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%; overflow:hidden;"><i data-lucide="phone-off" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0;"></i><span style="word-break:break-word; overflow-wrap:break-word;"><strong style="color:#1f2937;">Fax:</strong> ${escHtml(card.fax)}</span></a>` : ''}
             ${card.horario ? `<div style="display:flex; align-items:flex-start; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; width:100%;"><i data-lucide="clock" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0; margin-top:2px;"></i><span style="word-break:break-word; overflow-wrap:break-word; min-width:0;"><strong style="color:#1f2937;">Horário:</strong> ${escHtml(card.horario)}</span></div>` : ''}
             ${card.website ? `<a href="${formatWebsiteUrl(card.website)}" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:flex-start; gap:clamp(6px, 2vw, 10px); font-size:clamp(12px, 3vw, 14px); color:#374151; text-decoration:none; padding:clamp(4px, 1vw, 6px) 0; border-radius:6px; transition:all 0.2s; width:100%;"><i data-lucide="globe" style="width:clamp(14px, 3vw, 18px); height:clamp(14px, 3vw, 18px); color:${color}; flex-shrink:0; margin-top:2px;"></i><span style="word-break:break-word; overflow-wrap:break-word; min-width:0;">${escHtml(card.website)}</span></a>` : ''}
@@ -634,8 +634,8 @@ async function saveCard() {
   lucide.createIcons();
 
   try {
-    let coverUrl = editingCard?.cover_image || null;
-    let avatarUrl = editingCard?.avatar_image || null;
+    let coverUrl = editingCard?.cover_url || null;
+    let avatarUrl = editingCard?.avatar_url || null;
 
     if (coverImageData && coverImageData instanceof File) {
       const ext = coverImageData.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -801,7 +801,7 @@ function createCardElement(card) {
   }
 
   div.innerHTML = `
-    <div class="h-16" style="background:${card.cover_image ? 'url(' + card.cover_image + ') center/cover' : bannerBg};"></div>
+    <div class="h-16" style="background:${card.cover_url ? 'url(' + card.cover_url + ') center/cover' : bannerBg};"></div>
     <div class="px-4 py-3">
       <h4 class="font-semibold text-gray-800 text-sm">${escHtml(card.nome || 'Sem nome')}</h4>
       <p class="text-xs text-gray-500">${escHtml(card.cargo || '')}${card.empresa ? ' · ' + escHtml(card.empresa) : ''}</p>
@@ -1535,13 +1535,13 @@ document.addEventListener('DOMContentLoaded', async function() {
          <label class="block text-xs font-medium text-gray-500 mb-1" for="f-phone">Telemóvel</label> <input id="f-phone" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="+244 9xx xxx xxx" oninput="updatePreview()">
         </div>
         <div>
-         <label class="block text-xs font-medium text-gray-500 mb-1" for="f-email">Email Pessoal</label> <input id="f-email" type="email" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="email@example.com" oninput="updatePreview()">
+         <label class="block text-xs font-medium text-gray-500 mb-1" for="f-email">Email Corporativo</label> <input id="f-email" type="email" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="email@example.com" oninput="updatePreview()">
         </div>
         <div>
          <label class="block text-xs font-medium text-gray-500 mb-1" for="f-phone-empresa">Telefone Empresa</label> <input id="f-phone-empresa" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="+351 2xx xxx xxx">
         </div>
         <div>
-         <label class="block text-xs font-medium text-gray-500 mb-1" for="f-email-empresa">Email Empresa</label> <input id="f-email-empresa" type="email" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="contato@empresa.com">
+         <label class="block text-xs font-medium text-gray-500 mb-1" for="f-email-empresa">Email Institucional</label> <input id="f-email-empresa" type="email" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="contato@empresa.com">
         </div>
         <div>
          <label class="block text-xs font-medium text-gray-500 mb-1" for="f-fax">Fax</label> <input id="f-fax" class="field-input w-full px-3 py-2.5 rounded-lg border border-gray-200 text-sm" placeholder="+351 2xx xxx xxx">
