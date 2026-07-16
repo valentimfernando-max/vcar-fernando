@@ -303,15 +303,83 @@ function displayPublicCard(card) {
       position:relative;
     ">
       ${html}
-      <button onclick="savePublicContact(JSON.stringify(window.__currentPublicCard));" style="position:fixed; bottom:max(16px, 5%); right:max(16px, 5%); width:clamp(48px, 12vw, 60px); height:clamp(48px, 12vw, 60px); border-radius:50%; background:${color}; color:white; border:none; font-size:clamp(18px, 5vw, 28px); cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.15); transition:all 0.2s; z-index:100;">
-        <i data-lucide="save" style="width:50%; height:50%;"></i>
-      </button>
+      <div id="card-fab-menu" style="position:fixed; bottom:max(16px, 5%); right:max(16px, 5%); z-index:100; display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
+        <div id="fab-options" style="display:none; flex-direction:column; gap:10px; margin-bottom:4px;">
+          <button onclick="savePublicContact(JSON.stringify(window.__currentPublicCard));" title="Guardar Contacto" style="width:48px; height:48px; border-radius:50%; background:white; color:${color}; border:2px solid ${color}; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.15); cursor:pointer;">
+            <i data-lucide="user-plus" style="width:20px; height:20px;"></i>
+          </button>
+          <button onclick="downloadPublicQR();" title="Código QR" style="width:48px; height:48px; border-radius:50%; background:white; color:${color}; border:2px solid ${color}; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.15); cursor:pointer;">
+            <i data-lucide="qr-code" style="width:20px; height:20px;"></i>
+          </button>
+          <button onclick="window.print();" title="Guardar PDF" style="width:48px; height:48px; border-radius:50%; background:white; color:${color}; border:2px solid ${color}; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.15); cursor:pointer;">
+            <i data-lucide="file-text" style="width:20px; height:20px;"></i>
+          </button>
+        </div>
+        <button onclick="toggleCardFabMenu();" style="width:clamp(48px, 12vw, 60px); height:clamp(48px, 12vw, 60px); border-radius:50%; background:${color}; color:white; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.15); transition:all 0.2s;">
+          <i data-lucide="plus" id="fab-main-icon" style="width:50%; height:50%;"></i>
+        </button>
+      </div>
       <style>
-        button:hover { transform: scale(1.1); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+        button:hover { transform: scale(1.05); }
+        @media print {
+          #card-fab-menu { display: none !important; }
+        }
       </style>
     </div>
   `;
   lucide.createIcons();
+}
+
+function toggleCardFabMenu() {
+  const menu = document.getElementById('fab-options');
+  const icon = document.getElementById('fab-main-icon');
+  if (!menu) return;
+  const isOpen = menu.style.display === 'flex';
+  menu.style.display = isOpen ? 'none' : 'flex';
+  icon.setAttribute('data-lucide', isOpen ? 'plus' : 'x');
+  lucide.createIcons();
+}
+
+function downloadPublicQR() {
+  const card = window.__currentPublicCard || {};
+  const url = window.location.href;
+  const temp = document.createElement('div');
+  temp.style.display = 'none';
+  document.body.appendChild(temp);
+
+  if (typeof QRCode === 'undefined') {
+    showPublicToast('Erro ao gerar QR Code');
+    temp.remove();
+    return;
+  }
+
+  new QRCode(temp, { text: url, width: 300, height: 300, colorDark: '#000000', colorLight: '#ffffff' });
+
+  setTimeout(() => {
+    const canvasEl = temp.querySelector('canvas');
+    const imgEl = temp.querySelector('img');
+    let dataUrl = null;
+    if (canvasEl) dataUrl = canvasEl.toDataURL('image/png');
+    else if (imgEl && imgEl.src) dataUrl = imgEl.src;
+
+    if (dataUrl) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = (card.nome ? card.nome.replace(/\s+/g, '_') : 'cartao') + '_QR.png';
+      a.click();
+    } else {
+      showPublicToast('Erro ao gerar QR Code');
+    }
+    temp.remove();
+  }, 250);
+}
+
+function showPublicToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed; top:20px; right:20px; background:#1f2937; color:white; padding:12px 20px; border-radius:8px; font-size:14px; z-index:9999;';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
 }
 
 function savePublicContact(cardJson) {
